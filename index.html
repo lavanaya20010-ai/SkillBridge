@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Local Skilled Professionals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">Skill<span>Bridge</span></div>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#workers">Find Workers</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#about">About Us</a>
+    <a href="feedback.html">Share Feedback</a>
+</nav>
+
+        <a href="account.html" class="header-btn">Login / Register</a>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="eyebrow">LOCAL SKILLS. TRUSTED CONNECTIONS.</p>
+
+            <h1>Find the Right Skilled Professional Near You</h1>
+
+            <p class="hero-description">
+                Connect with local electricians, plumbers, painters,
+                carpenters and other skilled professionals with ease.
+            </p>
+
+            <div class="search-box">
+                <input type="text" id="searchInput"
+                    placeholder="Search by skill or location...">
+
+                <button onclick="searchWorkers()">Search</button>
+                <button onclick="showAllWorkers()">View All</button>
+            </div>
+
+            <a href="#services" class="explore-link">
+                Explore Our Services →
+            </a>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services section" id="services">
+        <p class="eyebrow">WHAT WE OFFER</p>
+        <h2>Explore Our Services</h2>
+        <p>Find the right professional for your everyday needs.</p>
+
+        <div class="categories">
+
+            <button onclick="filterWorkers('Electrician')">
+                <img src="images/electrician.jpg" alt="Electrician">
+                <span>Electrician</span>
+            </button>
+
+            <button onclick="filterWorkers('Plumber')">
+                <img src="images/plumber.jpg" alt="Plumber">
+                <span>Plumber</span>
+            </button>
+
+            <button onclick="filterWorkers('Tailor')">
+                <img src="images/tailor.jpg" alt="Tailor">
+                <span>Tailor</span>
+            </button>
+
+            <button onclick="filterWorkers('Carpenter')">
+                <img src="images/carpenter.jpg" alt="Carpenter">
+                <span>Carpenter</span>
+            </button>
+
+            <button onclick="filterWorkers('Painter')">
+                <img src="images/painter.jpg" alt="Painter">
+                <span>Painter</span>
+            </button>
+
+            <button onclick="filterWorkers('Appliance Repair')">
+                <img src="images/appliance-repair.jpg" alt="Appliance Repair">
+                <span>Appliance Repair</span>
+            </button>
+
+            <button onclick="filterWorkers('Home Cleaner')">
+                <img src="images/home-cleaner.jpg" alt="Home Cleaner">
+                <span>Home Cleaner</span>
+            </button>
+
+            <button onclick="filterWorkers('Mechanic')">
+                <img src="images/mechanic.jpg" alt="Mechanic">
+                <span>Mechanic</span>
+            </button>
+
+        </div>
+
+        <button class="view-all-services" onclick="showAllWorkers()">
+            View All Services
+        </button>
+    </section>
+
+    <!-- WORKERS SECTION -->
+    <section class="workers section" id="workers">
+        <p class="eyebrow">MEET LOCAL PROFESSIONALS</p>
+        <h2>Find Skilled Workers</h2>
+        <p>Explore sample profiles of service professionals.</p>
+
+        <div id="workerList"></div>
+
+        <p id="noResults" hidden>
+            No matching workers found. Try another search.
+        </p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works section" id="how-it-works">
+        <p class="eyebrow">SIMPLE PROCESS</p>
+        <h2>How SkillBridge Works</h2>
+        <p>Find and connect with skilled professionals in three simple steps.</p>
+
+        <div class="steps">
+            <div class="step-card">
+                <h3>🔍 Search</h3>
+            </div>
+
+            <div class="step-card">
+                <h3>👤 Explore</h3>
+            </div>
+
+            <div class="step-card">
+                <h3>🤝 Connect</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about section" id="about">
+        <p class="eyebrow">OUR PURPOSE</p>
+        <h2>About SkillBridge</h2>
+
+        <p>
+            SkillBridge is a platform concept designed to connect
+            people who need everyday services with local skilled
+            professionals. Our goal is to improve access to services
+            and create more opportunities for skilled workers.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>SkillBridge</h2>
+        <p>Bridging Skills, Connecting People.</p>
+        <p>Student Project | Demonstration Version</p>
+        <p>© 2026 SkillBridge. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | My Requests</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #142d4e;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .request-card {
+            background: white;
+            padding: 20px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        .request-card h3 {
+            color: #24998e;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 5px;
+            background: #fff1d6;
+            color: #805500;
+            font-weight: bold;
+        }
+
+        .completed {
+            background: #d9f5e8;
+            color: #176b45;
+        }
+
+        button, .feedback-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 17px;
+            background: #24998e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, .feedback-link:hover {
+            background: #187d75;
+        }
+
+        .secondary {
+            background: #142d4e;
+            margin-left: 8px;
+        }
+
+        #message {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillBridge</h1>
+    <p>Bridging Skills, Connecting People</p>
+</header>
+
+<div class="container">
+
+    <h2>My Service Requests</h2>
+
+    <p style="text-align:center;">
+        View and manage your service requests here.
+    </p>
+
+    <p id="message">Loading your requests...</p>
+
+    <div id="requestList"></div>
+
+    <div style="text-align:center; margin-top:25px;">
+        <a href="feedback.html" class="feedback-link">
+            Share Feedback
+        </a>
+
+        <a href="index.html" class="feedback-link secondary">
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+<script>
+    const requestList = document.getElementById("requestList");
+    const message = document.getElementById("message");
+
+    async function loadRequests() {
+        try {
+            const userResponse = await fetch("/api/me");
+
+            if (!userResponse.ok) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const user = await userResponse.json();
+
+            const response = await fetch("/api/requests");
+
+            const requests = await response.json();
+
+            if (!response.ok) {
+                throw new Error("Unable to load requests.");
+            }
+
+            requestList.innerHTML = "";
+
+            if (requests.length === 0) {
+                message.textContent = "";
+                requestList.innerHTML =
+                    '<div class="empty">You do not have any service requests yet.</div>';
+                return;
+            }
+
+            message.textContent = "";
+
+            requests.forEach(request => {
+
+                const card = document.createElement("div");
+                card.className = "request-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Request #" + request.id;
+
+                const worker = document.createElement("p");
+                worker.textContent =
+                    "Worker: " + (request.worker_name || "Not available");
+
+                const customer = document.createElement("p");
+                customer.textContent =
+                    "Customer: " + (request.customer_name || "Not available");
+
+                const description = document.createElement("p");
+                description.textContent =
+                    "Service: " + request.description;
+
+                const status = document.createElement("span");
+                status.className = "status";
+
+                const isCompleted =
+                    String(request.status).toLowerCase() === "completed";
+
+                status.textContent = isCompleted ? "Completed" : "Pending";
+
+                if (isCompleted) {
+                    status.classList.add("completed");
+                }
+
+                card.append(
+                    heading,
+                    worker,
+                    customer,
+                    description,
+                    status
+                );
+
+                if (!isCompleted) {
+                    const completeButton =
+                        document.createElement("button");
+
+                    completeButton.textContent = "Mark as Completed";
+
+                    completeButton.addEventListener("click", () => {
+                        completeRequest(request.id);
+                    });
+
+                    card.appendChild(completeButton);
+                }
+
+                requestList.appendChild(card);
+            });
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    }
+
+    async function completeRequest(requestId) {
+
+        const confirmed = confirm(
+            "Mark this demonstration service as completed?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            const response = await fetch(
+                "/api/requests/" + requestId + "/complete",
+                {
+                    method: "POST"
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to update request."
+                );
+            }
+
+            alert(result.message || "Request marked as completed.");
+
+            loadRequests();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    loadRequests();
+</script>
+
+</body>
+</html>

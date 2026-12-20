@@ -1,0 +1,886 @@
+
+/* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #25364a;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header {
+    background: #142d4e;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #45c3b2;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #45c3b2;
+}
+
+.header-btn {
+    background: #45c3b2;
+    color: #142d4e;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 440px;
+    background: linear-gradient(120deg, #142d4e, #24577b);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.eyebrow {
+    color: #24998e;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero .eyebrow {
+    color: #68d8c7;
+}
+
+.hero h1 {
+    font-size: 43px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: #e0eaf2;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 550px;
+    background: white;
+    padding: 7px;
+    border-radius: 8px;
+    gap: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 12px 23px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.search-box button:hover {
+    background: #19766e;
+}
+
+.explore-link {
+    display: inline-block;
+    color: #68d8c7;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* COMMON SECTIONS */
+.section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #142d4e;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section > p:not(.eyebrow) {
+    color: #68788a;
+}
+
+/* SERVICE CATEGORIES */
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.categories button {
+    background: white;
+    color: #142d4e;
+    border: 1px solid #dce4ec;
+    padding: 15px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background: #142d4e;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* WORKER SECTION */
+.workers {
+    background: #edf3f8;
+}
+
+#workerList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 30px auto 0;
+}
+
+.worker-card {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(20, 45, 78, 0.08);
+    text-align: left;
+    border: 1px solid #e5ebf1;
+    transition: 0.3s;
+}
+
+.worker-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(20, 45, 78, 0.13);
+}
+
+.worker-card h3 {
+    color: #142d4e;
+    margin-bottom: 12px;
+}
+
+.worker-card p {
+    color: #657487;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+.worker-card button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 10px 17px;
+    border-radius: 6px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.worker-card button:hover {
+    background: #19766e;
+}
+
+#noResults {
+    color: #b33a3a;
+    margin: 25px;
+}
+
+/* ABOUT SECTION */
+.about {
+    background: white;
+}
+
+.about > p:not(.eyebrow) {
+    max-width: 750px;
+    margin: 15px auto;
+}
+
+/* FOOTER */
+footer {
+    background: #142d4e;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer h2 {
+    color: #68d8c7;
+    margin-bottom: 8px;
+}
+
+footer p {
+    font-size: 13px;
+    margin: 5px;
+    color: #d4dfeb;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+}
+
+/* HOW IT WORKS SECTION */
+.how-it-works {
+    background: #f5f7fa;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: 35px auto 0;
+}
+
+.step-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 10px;
+    border: 1px solid #e5ebf1;
+    box-shadow: 0 4px 15px rgba(20, 45, 78, 0.08);
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-card h3 {
+    color: #142d4e;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.step-card p {
+    color: #68788a;
+    font-size: 14px;
+}
+
+/* ACCOUNT SECTION */
+.account-section {
+    background: #edf3f8;
+}
+
+.account-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.account-card {
+    background: #ffffff;
+    padding: 35px 25px;
+    border-radius: 14px;
+    border: 1px solid #e0e8ef;
+    box-shadow: 0 6px 22px rgba(20, 45, 78, 0.09);
+    transition: 0.3s;
+}
+
+.account-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 45, 78, 0.15);
+}
+
+.account-card h3 {
+    color: #142d4e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.account-card p {
+    color: #68788a;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.account-card button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.account-card button:hover {
+    background: #19766e;
+}
+
+/* REGISTRATION FORM */
+#registrationForm {
+    display: block;
+    background: white;
+    max-width: 480px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 22px rgba(20, 45, 78, 0.10);
+    text-align: left;
+}
+
+#registrationForm input,
+#registrationForm select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+#registrationForm button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 8px 5px 0 0;
+}
+
+#accountMessage {
+    color: #19766e;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* FEEDBACK SECTION */
+#feedback {
+    background: #ffffff;
+}
+
+#feedbackForm {
+    max-width: 550px;
+    margin: 30px auto;
+    text-align: left;
+    background: #f5f7fa;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+#feedbackForm input,
+#feedbackForm select,
+#feedbackForm textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#feedbackForm button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#feedbackList {
+    max-width: 850px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+/* MOBILE ACCOUNT DESIGN */
+@media (max-width: 700px) {
+    .account-cards {
+        grid-template-columns: 1fr;
+    }
+
+    #registrationForm,
+    #feedbackForm {
+        padding: 20px;
+    }
+}
+
+/* SKILLBRIDGE ACCOUNT SECTION */
+.account {
+    background: #edf3f8;
+}
+
+.account-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 850px;
+    margin: 38px auto;
+}
+
+.account-card {
+    background: #ffffff;
+    padding: 38px 25px;
+    border-radius: 14px;
+    border: 1px solid #dce6ef;
+    box-shadow: 0 8px 25px rgba(20, 45, 78, 0.09);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(20, 45, 78, 0.14);
+}
+
+.account-card h3 {
+    color: #142d4e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.account-card p {
+    color: #68788a;
+    margin-bottom: 22px;
+}
+
+.account-card button,
+.account-form button,
+.feedback button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.account-card button:hover,
+.account-form button:hover,
+.feedback button:hover {
+    background: #19766e;
+}
+
+/* ACCOUNT FORM */
+.account-form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(20, 45, 78, 0.10);
+    text-align: left;
+}
+
+.account-form h3 {
+    color: #142d4e;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.account-form label,
+.feedback label {
+    display: block;
+    color: #25364a;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.account-form input,
+.feedback input,
+.feedback select,
+.feedback textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    font: inherit;
+    margin-bottom: 10px;
+}
+
+.account-form input:focus,
+.feedback input:focus,
+.feedback select:focus,
+.feedback textarea:focus {
+    outline: none;
+    border-color: #24998e;
+}
+
+#accountMessage {
+    color: #19766e;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* FEEDBACK */
+.feedback {
+    background: white;
+}
+
+#feedbackForm {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 28px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#feedbackList {
+    max-width: 850px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+/* RESPONSIVE ACCOUNT SECTION */
+@media (max-width: 700px) {
+    .account-options {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 28px 20px;
+    }
+
+    .account-form,
+    #feedbackForm {
+        padding: 20px;
+    }
+}
+
+/* SKILLBRIDGE ACCOUNT SECTION */
+.account {
+    background: #edf3f8;
+}
+
+.account-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 850px;
+    margin: 38px auto;
+}
+
+.account-card {
+    background: #ffffff;
+    padding: 38px 25px;
+    border-radius: 14px;
+    border: 1px solid #dce6ef;
+    box-shadow: 0 8px 25px rgba(20, 45, 78, 0.09);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.account-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(20, 45, 78, 0.14);
+}
+
+.account-card h3 {
+    color: #142d4e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.account-card p {
+    color: #68788a;
+    margin-bottom: 22px;
+}
+
+.account-card button,
+.account-form button,
+.feedback button {
+    background: #24998e;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.account-card button:hover,
+.account-form button:hover,
+.feedback button:hover {
+    background: #19766e;
+}
+
+/* ACCOUNT FORM */
+.account-form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(20, 45, 78, 0.10);
+    text-align: left;
+}
+
+.account-form h3 {
+    color: #142d4e;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.account-form label,
+.feedback label {
+    display: block;
+    color: #25364a;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.account-form input,
+.feedback input,
+.feedback select,
+.feedback textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce4ec;
+    border-radius: 7px;
+    font: inherit;
+    margin-bottom: 10px;
+}
+
+.account-form input:focus,
+.feedback input:focus,
+.feedback select:focus,
+.feedback textarea:focus {
+    outline: none;
+    border-color: #24998e;
+}
+
+#accountMessage {
+    color: #19766e;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* FEEDBACK */
+.feedback {
+    background: white;
+}
+
+#feedbackForm {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 28px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    text-align: left;
+}
+
+#feedbackList {
+    max-width: 850px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+/* RESPONSIVE ACCOUNT SECTION */
+@media (max-width: 700px) {
+    .account-options {
+        grid-template-columns: 1fr;
+    }
+
+    .account-card {
+        padding: 28px 20px;
+    }
+
+    .account-form,
+    #feedbackForm {
+        padding: 20px;
+    }
+}
+
+/* =================================
+   SKILLBRIDGE SERVICE CARD IMPROVEMENTS
+================================= */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1050px;
+    margin: 35px auto 0;
+}
+
+.categories button {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: #ffffff;
+    color: #142d4e;
+    border: 1px solid #dce4ec;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(20, 45, 78, 0.07);
+    transition: 0.3s ease;
+}
+
+.categories button img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.categories button:hover {
+    background: #142d4e;
+    color: #ffffff;
+    border-color: #45c3b2;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(20, 45, 78, 0.13);
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .categories button {
+        font-size: 15px;
+        padding: 9px;
+    }
+
+    .categories button img {
+        height: 105px;
+    }
+}
+
+@media (max-width: 360px) {
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* WORKER CARD BUTTON SPACING */
+.worker-card button {
+    margin-right: 10px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.worker-card {
+    padding: 24px;
+}
+
+@media (max-width: 600px) {
+    .worker-card button {
+        margin-right: 8px;
+        margin-bottom: 8px;
+    }
+}

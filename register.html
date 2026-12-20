@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Skill<span>Bridge</span></div>
+    <a href="account.html" class="header-btn">Back to Accounts</a>
+</header>
+
+<section class="account section">
+    <p class="eyebrow">JOIN SKILLBRIDGE</p>
+    <h2 id="registerTitle">Create Your Account</h2>
+    <p>Enter your details to get started.</p>
+
+    <div class="account-form">
+        <form id="registerForm">
+
+            <label for="registerName">Full Name</label>
+            <input type="text" id="registerName"
+                   placeholder="Enter your full name" required>
+
+            <label for="registerEmail">Email Address</label>
+            <input type="email" id="registerEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword"
+                   placeholder="Create a password" required>
+
+            <div id="workerFields" hidden>
+                <label for="workerSkill">Your Skill</label>
+                <input type="text" id="workerSkill"
+                       placeholder="Example: Electrician">
+
+                <label for="workerArea">Your Location</label>
+                <input type="text" id="workerArea"
+                       placeholder="Example: Bengaluru">
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="registerMessage"></p>
+    </div>
+</section>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Bridging Skills, Connecting People.</p>
+    <p>Student Project | Demonstration Version</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const role = params.get("role") || "customer";
+
+const title = document.getElementById("registerTitle");
+const workerFields = document.getElementById("workerFields");
+const skillInput = document.getElementById("workerSkill");
+const areaInput = document.getElementById("workerArea");
+
+if (role === "worker") {
+    title.textContent = "Worker Registration";
+    workerFields.hidden = false;
+    skillInput.required = true;
+    areaInput.required = true;
+} else {
+    title.textContent = "Customer Registration";
+}
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("registerMessage");
+    message.textContent = "Please wait...";
+
+    const data = {
+        name: document.getElementById("registerName").value.trim(),
+        email: document.getElementById("registerEmail").value.trim(),
+        password: document.getElementById("registerPassword").value,
+        role: role,
+        skill: skillInput.value.trim(),
+        area: areaInput.value.trim()
+    };
+
+    try {
+        const response = await fetch("/api/register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Registration failed.");
+        }
+
+        message.textContent = result.message || "Registration successful!";
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
+});
+</script>
+
+</body>
+</html>

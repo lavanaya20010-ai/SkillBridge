@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Share Feedback</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #142d4e;
+        }
+
+        header {
+            background: #142d4e;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            color: #cbd9e5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 32px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(20,45,78,0.09);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #68788a;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce4ec;
+            border-radius: 7px;
+            font: inherit;
+            font-size: 14px;
+        }
+
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: #24998e;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .worker-name {
+            padding: 13px;
+            background: #f0f5f8;
+            border-radius: 7px;
+            color: #142d4e;
+        }
+
+        .stars {
+            display: flex;
+            gap: 9px;
+            margin-top: 8px;
+        }
+
+        .star {
+            background: none;
+            border: none;
+            width: auto;
+            margin: 0;
+            padding: 0;
+            font-size: 38px;
+            color: #cbd3dc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star.active,
+        .star:hover {
+            color: #f4b400;
+        }
+
+        .rating-text {
+            margin-top: 7px;
+            color: #68788a;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #24998e;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #187d75;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 18px;
+            font-weight: 600;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #24998e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                margin: 20px 14px;
+                padding: 22px;
+            }
+
+            .star {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SkillBridge</h1>
+    <p>Bridging Skills, Connecting People</p>
+</header>
+
+<div class="container">
+
+    <h2>Share Your Feedback</h2>
+
+    <p class="intro">
+        Your feedback helps us improve our services.
+    </p>
+
+    <form id="feedbackForm">
+
+        <label for="requestSelect">Select Completed Service</label>
+
+        <select id="requestSelect" required>
+            <option value="">Loading completed services...</option>
+        </select>
+
+        <label>Worker Name</label>
+
+        <div class="worker-name" id="workerName">
+            Select a completed service first.
+        </div>
+
+        <label>Rate Your Experience</label>
+
+        <div class="stars" id="starContainer">
+            <button type="button" class="star" data-rating="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-rating="2" aria-label="2 stars">★</button>
+            <button type="button" class="star" data-rating="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-rating="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-rating="5" aria-label="5 stars">★</button>
+        </div>
+
+        <p class="rating-text" id="ratingText">
+            Please select your rating.
+        </p>
+
+        <label for="comment">Your Comments</label>
+
+        <textarea
+            id="comment"
+            placeholder="Write your experience here..."
+            required
+        ></textarea>
+
+        <button type="submit" class="submit-btn">
+            Submit Feedback
+        </button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <a href="index.html" class="back-link">Back to Home</a>
+
+</div>
+
+<script>
+    const requestSelect = document.getElementById("requestSelect");
+    const workerName = document.getElementById("workerName");
+    const feedbackForm = document.getElementById("feedbackForm");
+    const message = document.getElementById("message");
+    const ratingText = document.getElementById("ratingText");
+    const stars = document.querySelectorAll(".star");
+
+    let completedRequests = [];
+    let selectedRating = 0;
+
+    const ratingLabels = {
+        1: "Poor",
+        2: "Average",
+        3: "Good",
+        4: "Very Good",
+        5: "Excellent"
+    };
+
+    function updateStars(rating) {
+        selectedRating = rating;
+
+        stars.forEach(star => {
+            const value = Number(star.dataset.rating);
+            star.classList.toggle("active", value <= rating);
+        });
+
+        ratingText.textContent = rating
+            ? ratingLabels[rating] + " - " + rating + "/5"
+            : "Please select your rating.";
+    }
+
+    stars.forEach(star => {
+        star.addEventListener("click", function() {
+            updateStars(Number(this.dataset.rating));
+        });
+    });
+
+    async function loadCompletedRequests() {
+        try {
+            const userResponse = await fetch("/api/me");
+
+            if (!userResponse.ok) {
+                window.location.href = "login.html?role=customer";
+                return;
+            }
+
+            const user = await userResponse.json();
+
+            if (user.role !== "customer") {
+                message.textContent =
+                    "Please log in with a customer account.";
+                feedbackForm.style.display = "none";
+                return;
+            }
+
+            const response = await fetch("/api/requests");
+
+            if (!response.ok) {
+                throw new Error("Unable to load service requests.");
+            }
+
+            const requests = await response.json();
+
+            completedRequests = requests.filter(request =>
+                String(request.status).toLowerCase() === "completed"
+            );
+
+            requestSelect.innerHTML = "";
+
+            if (completedRequests.length === 0) {
+                requestSelect.innerHTML =
+                    '<option value="">No completed services available</option>';
+
+                feedbackForm.querySelector(".submit-btn").disabled = true;
+
+                message.textContent =
+                    "Complete a service request before sharing feedback.";
+
+                return;
+            }
+
+            requestSelect.innerHTML =
+                '<option value="">Select a completed service</option>';
+
+            completedRequests.forEach(request => {
+                const option = document.createElement("option");
+
+                option.value = request.id;
+
+                option.textContent =
+                    "Request #" + request.id +
+                    " - " + request.worker_name +
+                    " (" + request.description + ")";
+
+                requestSelect.appendChild(option);
+            });
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    }
+
+    requestSelect.addEventListener("change", function() {
+        const selected = completedRequests.find(
+            request => String(request.id) === this.value
+        );
+
+        workerName.textContent = selected
+            ? selected.worker_name
+            : "Select a completed service first.";
+    });
+
+    feedbackForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const requestId = requestSelect.value;
+        const comment = document.getElementById("comment").value.trim();
+
+        if (!requestId || !selectedRating || !comment) {
+            message.textContent = "Please complete all fields and select stars.";
+            return;
+        }
+
+        const submitButton = feedbackForm.querySelector(".submit-btn");
+        submitButton.disabled = true;
+        message.textContent = "Submitting feedback...";
+
+        try {
+            const response = await fetch("/api/feedback", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    request_id: Number(requestId),
+                    rating: selectedRating,
+                    comment: comment
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Feedback submission failed."
+                );
+            }
+
+            message.textContent =
+                result.message || "Thank you! Your feedback was submitted.";
+
+            feedbackForm.reset();
+            updateStars(0);
+
+            workerName.textContent =
+                "Select a completed service first.";
+
+            await loadCompletedRequests();
+
+        } catch (error) {
+            message.textContent = error.message;
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    loadCompletedRequests();
+</script>
+
+</body>
+</html>

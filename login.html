@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">Skill<span>Bridge</span></div>
+    <a href="account.html" class="header-btn">Back to Accounts</a>
+</header>
+
+<section class="account section">
+    <p class="eyebrow">WELCOME BACK</p>
+    <h2 id="loginTitle">Login to SkillBridge</h2>
+    <p>Enter your registered email and password.</p>
+
+    <div class="account-form">
+        <form id="loginForm">
+
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+    </div>
+</section>
+
+<footer>
+    <h2>SkillBridge</h2>
+    <p>Bridging Skills, Connecting People.</p>
+    <p>Student Project | Demonstration Version</p>
+</footer>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role") || "customer";
+
+    document.getElementById("loginTitle").textContent =
+        role === "worker" ? "Worker Login" : "Customer Login";
+
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = document.getElementById("loginMessage");
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        message.textContent = "Please wait...";
+
+        try {
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password,
+                    role: role
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Login failed.");
+            }
+
+            message.textContent = result.message;
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    });
+</script>
+
+</body>
+</html>
