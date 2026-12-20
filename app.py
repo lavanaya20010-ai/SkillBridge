@@ -382,6 +382,6 @@ def add_feedback():
     return jsonify({"message": "Thank you for your feedback!"}), 201
 
 
+initialize_database()
 if __name__ == "__main__":
-    initialize_database()
     app.run(debug=True)
